@@ -1,82 +1,152 @@
 
-const video = document.getElementById("camera-preview");
-const message = document.getElementById("camera-message");
-const startButton = document.getElementById("start-camera");
-const stopButton = document.getElementById("stop-camera");
-const studioStatus = document.getElementById("studio-status");
-const activeCamera = document.getElementById("active-camera");
+/* =====================================
+   POCKET BROADCAST STUDIO
+   Stage 2: Studio Interaction
+===================================== */
 
-const cameraStatuses = {
-  1: document.getElementById("camera-1-status"),
-  2: document.getElementById("camera-2-status"),
-  3: document.getElementById("camera-3-status")
-};
+// Dashboard elements
+const cameraCount = document.getElementById("camera-count");
+const sceneStatus = document.getElementById("scene-status");
+const audioStatus = document.getElementById("audio-status");
+const broadcastStatus = document.getElementById("broadcast-status");
 
-let cameraStream = null;
-let selectedCamera = 1;
+// Production controls
+const previewButton = document.getElementById("preview-button");
+const takeButton = document.getElementById("take-button");
+const transitionButton = document.getElementById("transition-button");
 
-async function startCamera() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    message.textContent = "Camera access is not supported in this browser.";
+// Production monitor
+const monitor = document.querySelector(".monitor-placeholder");
+const monitorHeading = monitor.querySelector("h3");
+const monitorMessage = monitor.querySelector("p");
+
+// Navigation
+const navigationLinks = document.querySelectorAll(".sidebar nav a");
+
+// Initial studio state
+let productionState = "standby";
+let previewActive = false;
+
+
+/* =====================================
+   NAVIGATION SYSTEM
+===================================== */
+
+navigationLinks.forEach(link => {
+  link.addEventListener("click", () => {
+
+    navigationLinks.forEach(item => {
+      item.classList.remove("active");
+    });
+
+    link.classList.add("active");
+  });
+});
+
+
+/* =====================================
+   PRODUCTION PREVIEW
+===================================== */
+
+previewButton.addEventListener("click", () => {
+
+  previewActive = true;
+  productionState = "preview";
+
+  sceneStatus.textContent = "Preview";
+
+  monitorHeading.textContent = "Preview Mode";
+
+  monitorMessage.textContent =
+    "Production preview is selected. Video sources will be connected in the camera stage.";
+
+  previewButton.textContent = "Preview Active";
+
+  takeButton.textContent = "TAKE";
+
+});
+
+
+/* =====================================
+   TAKE CONTROL
+===================================== */
+
+takeButton.addEventListener("click", () => {
+
+  if (!previewActive) {
+
+    monitorHeading.textContent = "Select Preview First";
+
+    monitorMessage.textContent =
+      "Choose Preview before using the TAKE control.";
+
     return;
   }
 
-  stopCamera();
+  productionState = "program";
 
-  message.textContent = "Connecting to camera...";
+  sceneStatus.textContent = "Program";
 
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: selectedCamera === 1 ? "user" : "environment"
-      },
-      audio: false
-    });
+  monitorHeading.textContent = "Program Output";
 
-    video.srcObject = cameraStream;
+  monitorMessage.textContent =
+    "Program output selected. Actual video switching will be implemented in a later stage.";
 
-    message.textContent = "";
-    studioStatus.textContent = "Camera connected";
-    activeCamera.textContent = "Selected input: Camera " + selectedCamera;
+  previewButton.textContent = "Preview";
 
-    cameraStatuses[selectedCamera].textContent = "Connected";
+  takeButton.textContent = "PROGRAM ACTIVE";
 
-  } catch (error) {
-    message.textContent = "Camera could not be started. Check camera permissions.";
-    studioStatus.textContent = "Camera disconnected";
-    console.error("Camera error:", error);
-  }
-}
-
-function stopCamera() {
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-    cameraStream = null;
-  }
-
-  video.srcObject = null;
-
-  Object.values(cameraStatuses).forEach(status => {
-    status.textContent = "Not connected";
-  });
-
-  studioStatus.textContent = "Studio is ready";
-  message.textContent = "Camera preview will appear here.";
-}
-
-startButton.addEventListener("click", startCamera);
-stopButton.addEventListener("click", stopCamera);
-
-document.querySelectorAll(".camera-select").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCamera = Number(button.dataset.camera);
-
-    activeCamera.textContent = "Selected input: Camera " + selectedCamera;
-
-    if (cameraStream) {
-      startCamera();
-    } else {
-      message.textContent = "Camera " + selectedCamera + " selected. Press Start Camera.";
-    }
-  });
 });
+
+
+/* =====================================
+   TRANSITION CONTROL
+===================================== */
+
+transitionButton.addEventListener("click", () => {
+
+  if (productionState === "standby") {
+
+    monitorHeading.textContent = "No Active Production";
+
+    monitorMessage.textContent =
+      "Select Preview before starting a transition.";
+
+    return;
+  }
+
+  monitorHeading.textContent = "Transition Selected";
+
+  monitorMessage.textContent =
+    "Transition control is responding. Visual transitions will be added in a later stage.";
+
+  transitionButton.textContent = "Transition Selected";
+
+});
+
+
+/* =====================================
+   STUDIO INITIALISATION
+===================================== */
+
+function initialiseStudio() {
+
+  cameraCount.textContent = "0";
+
+  sceneStatus.textContent = "None";
+
+  audioStatus.textContent = "Ready";
+
+  broadcastStatus.textContent = "Offline";
+
+  monitorHeading.textContent = "Production Preview";
+
+  monitorMessage.textContent =
+    "Your selected production scene will appear here.";
+
+  console.log("Pocket Broadcast Studio");
+  console.log("Stage 2: Studio Interaction Ready");
+
+}
+
+initialiseStudio();
