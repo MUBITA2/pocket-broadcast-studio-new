@@ -1,94 +1,207 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#090d18">
   <title>Pocket Broadcast Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header class="header">
-    <h1>POCKET BROADCAST STUDIO</h1>
-    <p>Your broadcasting control room, wherever you are.</p>
-  </header>
-
-  <nav class="navigation">
-    <a href="#dashboard">Dashboard</a>
-    <a href="#studio">Studio</a>
-    <a href="#equipment">Equipment</a>
-    <a href="#broadcast">Broadcast</a>
-  </nav>
-
-  <main>
-
-    <section id="dashboard" class="section">
-      <h2>Studio Dashboard</h2>
-      <p>Welcome to your personal broadcasting workspace.</p>
-      <div class="status-card">
-        <span class="status-light"></span>
-        <span id="studio-status">Studio is ready</span>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">PB</div>
+      <div>
+        <h2>Pocket Broadcast</h2>
+        <span>PRODUCTION STUDIO</span>
       </div>
+    </div>
+
+    <nav>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#production">Production</a>
+      <a href="#cameras">Camera Sources</a>
+      <a href="#audio">Audio Mixer</a>
+      <a href="#graphics">Graphics</a>
+      <a href="#broadcast">Broadcast</a>
+      <a href="#recordings">Recordings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      Studio Workspace
+    </div>
+  </aside>
+
+  <main class="workspace">
+
+    <header class="topbar">
+      <div>
+        <p>POCKET BROADCAST STUDIO</p>
+        <h1>Production Control Room</h1>
+      </div>
+      <div class="topbar-status">
+        <span class="online-dot"></span>
+        Studio Ready
+      </div>
+    </header>
+
+    <section id="overview" class="welcome-panel">
+      <div>
+        <span class="eyebrow">YOUR CREATIVE CONTROL CENTRE</span>
+        <h2>Welcome to your studio.</h2>
+        <p>Prepare, produce and manage your broadcasts from one workspace.</p>
+      </div>
+      <div class="welcome-mark">PB</div>
     </section>
 
-    <section id="studio" class="section">
-      <h2>Production Studio</h2>
+    <section class="status-grid">
+      <article class="status-card">
+        <span>CAMERA SOURCES</span>
+        <strong id="camera-count">0</strong>
+        <small>Connected sources</small>
+      </article>
 
-      <div class="preview">
-        <video id="camera-preview" autoplay playsinline muted></video>
-        <p id="camera-message">Camera preview will appear here.</p>
-      </div>
+      <article class="status-card">
+        <span>ACTIVE SCENE</span>
+        <strong id="scene-status">None</strong>
+        <small>Production scene</small>
+      </article>
 
-      <div class="controls">
-        <button id="start-camera">Start Camera</button>
-        <button id="stop-camera">Stop Camera</button>
-      </div>
+      <article class="status-card">
+        <span>AUDIO SYSTEM</span>
+        <strong id="audio-status">Ready</strong>
+        <small>Audio workspace</small>
+      </article>
 
-      <p id="active-camera">Selected input: None</p>
+      <article class="status-card">
+        <span>BROADCAST</span>
+        <strong id="broadcast-status">Offline</strong>
+        <small>Transmission status</small>
+      </article>
     </section>
 
-    <section id="equipment" class="section">
-      <h2>Camera Control Centre</h2>
-
-      <div class="equipment-grid">
-        <div class="equipment-card">
-          <h3>Camera 1</h3>
-          <p id="camera-1-status">Not connected</p>
-          <button class="camera-select" data-camera="1">Select Camera 1</button>
+    <section id="production" class="panel production-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LIVE PRODUCTION</span>
+          <h2>Programme Monitor</h2>
         </div>
+        <span class="monitor-label">PROGRAM OUTPUT</span>
+      </div>
 
-        <div class="equipment-card">
-          <h3>Camera 2</h3>
-          <p id="camera-2-status">Not connected</p>
-          <button class="camera-select" data-camera="2">Select Camera 2</button>
+      <div class="programme-monitor">
+        <div class="monitor-placeholder">
+          <div class="play-symbol">▶</div>
+          <h3>Production Preview</h3>
+          <p>Your selected production scene will appear here.</p>
         </div>
+        <span class="monitor-time">00:00:00</span>
+      </div>
 
-        <div class="equipment-card">
-          <h3>Camera 3</h3>
-          <p id="camera-3-status">Not connected</p>
-          <button class="camera-select" data-camera="3">Select Camera 3</button>
-        </div>
+      <div class="monitor-controls">
+        <button id="preview-button">Preview</button>
+        <button id="take-button">TAKE</button>
+        <button id="transition-button">Transition</button>
       </div>
     </section>
 
-    <section id="broadcast" class="section">
-      <h2>Broadcast Centre</h2>
-      <p>Your broadcast controls will be developed here.</p>
-      <div class="status-card">
-        <span class="status-light"></span>
-        <span>Broadcast offline</span>
+    <section id="cameras" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">VIDEO INPUTS</span>
+          <h2>Camera Sources</h2>
+        </div>
+        <span class="muted">Source Management</span>
+      </div>
+
+      <div class="source-grid">
+        <article class="source-card">
+          <div class="source-screen">CAM 01</div>
+          <h3>Camera One</h3>
+          <p>Not connected</p>
+          <button class="source-button">Configure</button>
+        </article>
+
+        <article class="source-card">
+          <div class="source-screen">CAM 02</div>
+          <h3>Camera Two</h3>
+          <p>Not connected</p>
+          <button class="source-button">Configure</button>
+        </article>
+
+        <article class="source-card">
+          <div class="source-screen">CAM 03</div>
+          <h3>Camera Three</h3>
+          <p>Not connected</p>
+          <button class="source-button">Configure</button>
+        </article>
+
+        <article class="source-card">
+          <div class="source-screen">CAM 04</div>
+          <h3>Camera Four</h3>
+          <p>Not connected</p>
+          <button class="source-button">Configure</button>
+        </article>
       </div>
     </section>
+
+    <section class="panel" id="audio">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SOUND PRODUCTION</span>
+          <h2>Audio Mixer</h2>
+        </div>
+      </div>
+      <div class="feature-placeholder">
+        Audio channels, microphones, music and sound controls.
+      </div>
+    </section>
+
+    <section class="panel" id="graphics">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">VISUAL PRODUCTION</span>
+          <h2>Graphics & Overlays</h2>
+        </div>
+      </div>
+      <div class="feature-placeholder">
+        Titles, logos, captions and broadcast graphics.
+      </div>
+    </section>
+
+    <section class="panel" id="broadcast">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">TRANSMISSION</span>
+          <h2>Broadcast Centre</h2>
+        </div>
+      </div>
+      <div class="feature-placeholder">
+        Streaming destinations, connection settings and broadcast controls.
+      </div>
+    </section>
+
+    <section class="panel" id="recordings">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MEDIA LIBRARY</span>
+          <h2>Recording Management</h2>
+        </div>
+      </div>
+      <div class="feature-placeholder">
+        Manage recorded programmes and production files.
+      </div>
+    </section>
+
+    <footer>
+      Pocket Broadcast Studio · Hybrid Production Platform
+    </footer>
 
   </main>
-
-  <footer class="footer">
-    <p>© 2026 Pocket Broadcast Studio</p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
+
